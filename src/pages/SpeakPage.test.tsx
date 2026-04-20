@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { SpeakPage } from "./SpeakPage";
 
@@ -69,7 +69,10 @@ test("follow-up panel opens after option with followUp", async () => {
     expect(screen.getByText(/What would you like to drink/i)).toBeInTheDocument()
   );
 
-  const closeBtn = screen.getByRole("button", { name: /close/i });
+  const followUpHeading = screen.getByRole("heading", { name: /What would you like to drink/i });
+  const followUpPanel = followUpHeading.closest("section");
+  expect(followUpPanel).not.toBeNull();
+  const closeBtn = within(followUpPanel!).getByRole("button", { name: /close follow-up panel/i });
   await user.click(closeBtn);
   expect(screen.queryByText(/What would you like to drink/i)).not.toBeInTheDocument();
 });
@@ -156,4 +159,3 @@ test("who to ask modal when family members and askWho option", async () => {
     expect(mockSpeakText).toHaveBeenLastCalledWith("Mum, i'd like a drink.")
   );
 });
-
