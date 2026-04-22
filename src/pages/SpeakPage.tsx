@@ -856,6 +856,7 @@ export function SpeakPage({ location: manualLocation }: { location?: LocationKey
                 <button
                   type="button"
                   onClick={() => setFollowUpPanel(null)}
+                  aria-label="Close follow-up panel"
                   className="text-xs text-slate-500 hover:text-slate-700"
                 >
                   Close
